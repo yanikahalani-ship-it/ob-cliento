@@ -1,7 +1,9 @@
+
 package dev.obsidian.client.gui;
 
 import dev.obsidian.client.module.ClientModule;
 import dev.obsidian.client.module.ModuleManager;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -45,7 +47,11 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
+
         if (button == 0) {
             int left = (width - PANEL_WIDTH) / 2;
             int top = 35;
@@ -59,7 +65,7 @@ public final class ClickGuiScreen extends Screen {
                 y += ROW_HEIGHT;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
@@ -74,3 +80,4 @@ public final class ClickGuiScreen extends Screen {
         return false;
     }
 }
+
