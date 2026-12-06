@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "obsidianclient",
+  "version": "${version}",
+  "name": "Obsidian Client",
+  "description": "A modular Fabric client starter with a custom ClickGUI.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.obsidian.client.ObsidianClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
